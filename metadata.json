@@ -1,0 +1,8 @@
+{
+  "name": "CareerSphere(5)",
+  "description": "An interactive IT career trajectory builder mapping freshers, career shifters, and experienced professionals to tailored roadmaps and AI guidance.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

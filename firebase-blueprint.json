@@ -1,0 +1,84 @@
+{
+  "entities": {
+    "users": {
+      "title": "User Profile",
+      "description": "User onboarding profile containing their candidate career pathway specs",
+      "type": "object",
+      "properties": {
+        "auth": {
+          "type": "object",
+          "description": "User credential tracking"
+        },
+        "category": {
+          "type": "string",
+          "description": "The category of candidate ('fresher', 'shifter', 'laidoff')"
+        },
+        "fresherData": {
+          "type": "object",
+          "description": "Onboarding specs specific to freshers"
+        },
+        "shifterData": {
+          "type": "object",
+          "description": "Onboarding specs specific to career shifters"
+        },
+        "laidoffData": {
+          "type": "object",
+          "description": "Onboarding specs specific to experienced / laid off candidates"
+        }
+      },
+      "required": ["category"]
+    },
+    "mentorship_tickets": {
+      "title": "Mentorship Ticket",
+      "description": "Live mentorship request from candidates connecting them with senior advisors",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "fresherName": {
+          "type": "string"
+        },
+        "problem": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "category": {
+          "type": "string"
+        },
+        "bounty": {
+          "type": "number"
+        },
+        "email": {
+          "type": "string"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["pending", "active", "completed"]
+        },
+        "creator": {
+          "type": "string"
+        },
+        "mentor": {
+          "type": "string"
+        },
+        "meetUrl": {
+          "type": "string"
+        }
+      },
+      "required": ["id", "problem", "title", "status"]
+    }
+  },
+  "firestore": {
+    "users/{userId}": {
+      "schema": "users",
+      "description": "Collection storing user profiles"
+    },
+    "mentorship_tickets/{ticketId}": {
+      "schema": "mentorship_tickets",
+      "description": "Collection storing live mentorship advisory sessions"
+    }
+  }
+}
